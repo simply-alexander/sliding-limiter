@@ -1,7 +1,7 @@
-# config/initializers/redis.rb
-
 require 'redis'
 
-$redis = Redis.new(Rails.application.config_for(:redis))
-
-$redis.flushdb if Rails.env == "test"
+$redis = if Rails.env.test?
+  Redis.new(url: ENV.fetch('TEST_REDIS_URL'))
+else
+  Redis.new(**Rails.application.config_for(:redis).to_h)
+end

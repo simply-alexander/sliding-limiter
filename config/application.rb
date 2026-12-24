@@ -22,7 +22,9 @@ Bundler.require(*Rails.groups)
 module SlidingLimiter
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 5.2
+    config.load_defaults 8.1
+    # The service files are loaded explicitly by LimiterClient.
+    Rails.autoloaders.main.ignore(root.join("app/lib/rate_limiter/services"))
 
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration can go into files in config/initializers

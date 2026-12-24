@@ -6,7 +6,7 @@ Hello, this is my first rails application! I really enjoyed learning this framew
 
 The following usage instructions are for Mac (will be similar to Linux).
 
-This application requires: Ruby (I tested on 2.5.5 and 2.6.3), Rails, Bundler and Redis.
+This application requires: Ruby 3.3 or newer, Bundler and Redis. See the testing instructions below for the separate Redis instance used by RSpec.
 
 To install redis, run the command:
 
@@ -18,7 +18,7 @@ A live redis instance is required for this application as well as for running rs
 
 Now clone the repo:
 
-`$ git clone git@github.com:secure2357/sliding-limiter.git`
+`$ git clone git@github.com:simply-alexander/sliding-limiter.git`
 
 Navigate to the application root directory. If running the application for the first time, the required dependencies can be installed using the command:
 
@@ -80,9 +80,13 @@ end
 
 ## Testing
 
-Testing is done using rspec, run the following command to run all tests:
+Run the suite against a disposable Redis instance. The tests clear the selected database.
 
-`$ rspec`
+```sh
+docker run --rm -d --name limiter-test -p 127.0.0.1:6380:6379 redis:7-alpine
+TEST_REDIS_URL=redis://127.0.0.1:6380/15 bundle exec rspec
+docker stop limiter-test
+```
 
 Testing is done at the 1 second scale. More extensive testing at the microsecond scale seemed unnecessary.
 
